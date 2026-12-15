@@ -1,19 +1,23 @@
-<div align="center">
+<h1 align="center">Silpo Party</h1>
 
-# Silpo Party
+<p align="center">
+  <b>AI-powered collaborative grocery and event planning, grounded in the live Silpo catalog.</b><br>
+  A group chat becomes a safe, budget-aware Silpo basket that the host sends to their real cart in one click.
+</p>
 
-### AI-powered collaborative grocery and event planning, grounded in the live Silpo catalog
+<p align="center">
+  <img src="https://img.shields.io/badge/status-live-brightgreen" alt="Live">
+  <img src="https://img.shields.io/badge/Next.js-16-000000" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/TypeScript-6-3178c6" alt="TypeScript 6">
+  <img src="https://img.shields.io/badge/Supabase-Auth%20%7C%20Postgres%20%7C%20Realtime-3ecf8e" alt="Supabase">
+  <img src="https://img.shields.io/badge/AI%20SDK-7-000000" alt="AI SDK 7">
+  <img src="https://img.shields.io/badge/MCP-Silpo-5b2c83" alt="Silpo MCP">
+</p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-Auth%20%7C%20Postgres%20%7C%20Realtime-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
-[![AI SDK](https://img.shields.io/badge/AI%20SDK-7-000000)](https://ai-sdk.dev/)
-[![DeepSeek](https://img.shields.io/badge/DeepSeek-deepseek--flash-4D6BFE)](https://www.deepseek.com/)
-[![MCP](https://img.shields.io/badge/Model%20Context%20Protocol-Silpo-5B2C83)](https://ai-factory.silpo.ua/docs/mcp)
-
-[Live application](https://www.silpoparty.app) · [Video presentation](https://youtu.be/jMavh8r14cQ) · [Silpo MCP documentation](https://ai-factory.silpo.ua/docs/mcp)
-
-</div>
+<p align="center">
+  <b><a href="https://www.silpoparty.app">Try it</a></b> &nbsp;|&nbsp; <a href="https://youtu.be/jMavh8r14cQ">Video</a>
+  &nbsp;|&nbsp; <a href="https://ai-factory.silpo.ua/docs/mcp">Silpo MCP docs</a>
+</p>
 
 Silpo Party turns a group conversation into a safe, budget-aware, ready-to-buy Silpo basket. Friends, families, and teams can create a shared party, describe what they need in natural language, account for every participant's food restrictions, see costs update in real time, and let the host transfer the final plan into their actual Silpo shopping cart.
 
@@ -21,6 +25,23 @@ The project was built as a Ukrainian-first hackathon product, but its architectu
 
 > [!IMPORTANT]
 > Dietary-restriction checks depend on the composition data Silpo publishes (see [Food-restriction safety model](#food-restriction-safety-model)). Always check product labels; the application is not a substitute for medical advice.
+
+## What the application delivers
+
+- **Collaborative parties.** Create or join a party by invitation code, with up to 10 participants and clear host/member permissions.
+- **Natural-language planning.** Add products, request dishes, or describe an entire event in Ukrainian through a shared chat.
+- **Three planning modes.** Choose direct shopping, recipe-driven dinner planning, or autonomous event planning.
+- **Live Silpo catalog grounding.** Search the active store context, hydrate candidate details, and use real identifiers, prices, package sizes, availability, ingredients, labels, and allergen metadata.
+- **Budget-aware decisions.** Set an optional party budget and let the planner prioritize essentials before extras.
+- **Transparent shared costs.** Attribute products to requesters, let other members opt into a product, and calculate per-person totals deterministically.
+- **Realtime collaboration.** Stream messages, cart changes, member readiness, subscriptions, and agent status through Supabase Realtime.
+- **Human control.** Participants can adjust quantities, remove products, and review recipes before anything reaches Silpo.
+- **One-click handoff.** The host can validate the entire draft against live data and synchronize it into the creator's real Silpo cart.
+
+## Install
+
+Nothing to install: open [www.silpoparty.app](https://www.silpoparty.app), sign in with Google and connect your Silpo
+account. To run your own copy, see [Development](#development).
 
 ## The problem
 
@@ -34,18 +55,6 @@ Planning food for a group usually happens across disconnected tools: one chat fo
 - the organizer must rebuild the entire basket manually at checkout.
 
 Silpo Party combines these steps into one collaborative workflow while keeping the real Silpo catalog and shopping cart as the source of truth.
-
-## What the application delivers
-
-- **Collaborative parties.** Create or join a party by invitation code, with up to 10 participants and clear host/member permissions.
-- **Natural-language planning.** Add products, request dishes, or describe an entire event in Ukrainian through a shared chat.
-- **Three planning modes.** Choose direct shopping, recipe-driven dinner planning, or autonomous event planning.
-- **Live Silpo catalog grounding.** Search the active store context, hydrate candidate details, and use real identifiers, prices, package sizes, availability, ingredients, labels, and allergen metadata.
-- **Budget-aware decisions.** Set an optional party budget and let the planner prioritize essentials before extras.
-- **Transparent shared costs.** Attribute products to requesters, let other members opt into a product, and calculate per-person totals deterministically.
-- **Realtime collaboration.** Stream messages, cart changes, member readiness, subscriptions, and agent status through Supabase Realtime.
-- **Human control.** Participants can adjust quantities, remove products, and review recipes before anything reaches Silpo.
-- **One-click handoff.** The host can validate the entire draft against live data and synchronize it into the creator's real Silpo cart.
 
 ## Planning modes
 
@@ -66,7 +75,7 @@ Silpo Party combines these steps into one collaborative workflow while keeping t
 7. The updated plan is stored in Supabase and projected into the collaborative cart. Realtime subscriptions update every open client.
 8. When the host finalizes, every product is refreshed again. Only a complete valid basket is written to Silpo; the party is marked complete after synchronization succeeds.
 
-## Architecture
+### Architecture
 
 Silpo Party is a TypeScript monorepo: one Next.js application (one deployment) and two internal packages, the agent and the Silpo MCP client.
 
@@ -83,11 +92,11 @@ flowchart LR
     G -->|Encrypted OAuth state and tokens| S
 ```
 
-### Web application
+#### Web application
 
 The repository root contains the Next.js App Router application. It owns authentication, party lifecycle, invitation links, chat persistence, collaborative cart APIs, cost calculations, realtime UI state, and host-only finalization. Agent work runs in `after()` once the chat response is returned, so the browser remains responsive and observes progress through realtime status updates. Shopping-mode messages from different members are processed in parallel (up to four at a time) and merged into the plan; dinner and event messages are processed in order.
 
-### Agent
+#### Agent
 
 `packages/agent` is a plain TypeScript library with one entry point, `runTurn(input, deps)`. It uses the AI SDK with DeepSeek's `deepseek-flash` model. The model never calls tools itself: deterministic code performs every Silpo call, and the model only answers narrow JSON tasks (route a message, pick a product, write a recipe or an event checklist), each validated against a Zod schema with one correction round. Routing and product picking run without hidden reasoning (about 1 s per call); recipes and event checklists use reasoning.
 
@@ -104,7 +113,7 @@ The repository root contains the Next.js App Router application. It owns authent
 | `src/silpo/catalog.ts` | One pooled MCP connection per user, batch search, details by slug, profile restrictions, caching |
 | `src/cache` | In-memory L1 plus Supabase `agent_cache` L2 for searches, details, learned product choices, recipes, and restrictions |
 
-### Silpo MCP integration
+#### Silpo MCP integration
 
 `packages/silpo-mcp` implements the authenticated Model Context Protocol client. It handles OAuth discovery, dynamic client information, PKCE, token refresh, MCP transport, and reconnect behavior. Credentials are encrypted with AES-256-GCM before they are stored in Supabase.
 
@@ -112,7 +121,7 @@ The repository root contains the Next.js App Router application. It owns authent
 
 To inspect live MCP responses, run `SILPO_USER_ID=<user id> npm --workspace packages/agent run probe -- [query ...]`. It saves raw catalog responses, without credentials, to `packages/agent/tests/fixtures/silpo/`.
 
-### Data and realtime layer
+#### Data and realtime layer
 
 Supabase provides Google authentication, PostgreSQL persistence, row-level security, and realtime change delivery. The central tables are:
 
@@ -128,7 +137,8 @@ Supabase provides Google authentication, PostgreSQL persistence, row-level secur
 
 Client access is read-oriented and scoped by party membership through row-level security. Privileged mutations remain in authenticated server routes.
 
-## Silpo MCP tools used
+<details>
+<summary><b>Silpo MCP tools used</b>: the subset of the Silpo catalog this app calls</summary>
 
 Silpo exposes a larger MCP catalog; this application deliberately uses the subset required for identity verification, safe planning, live catalog resolution, and cart synchronization.
 
@@ -147,7 +157,9 @@ Silpo exposes a larger MCP catalog; this application deliberately uses the subse
 
 Product discovery is context-sensitive: Silpo Party uses the creator's active branch, delivery type, and timeslot. The creator's Silpo connection is also the only connection used for the final cart, regardless of which member sent a request.
 
-## Food-restriction safety model
+</details>
+
+### Food-restriction safety model
 
 Every turn reads each member's food restrictions from their own Silpo profile (`silpo_get_my_food_restrictions`, cached for 15 minutes, so a profile change applies within that time). A product is checked against the restrictions of everyone who pays for it: the requester in shopping mode, the members who want a dish in dinner mode, and everyone in event mode.
 
@@ -162,7 +174,7 @@ Recipes and event checklists are generated with the eaters' restrictions in the 
 
 The validator covers dietary patterns and common exclusion families such as vegan, vegetarian, pescatarian, halal, kosher, lactose, gluten, milk, egg, soy, peanut, tree nut, sesame, mustard, celery, lupin, fish, shellfish, sulphite, sugar, alcohol, caffeine, pork, beef, salt, and equivalent Ukrainian labels.
 
-## Reliability and security
+### Reliability and security
 
 - **Validated structured output.** Zod schemas constrain workflow inputs, model answers, products, recipes, and final plans; an invalid model answer is retried once and then degrades instead of failing the turn.
 - **Per-item degradation.** A failed search, missing details, or an unavailable product affects only that item; everything else is added, and the reply names the reason for each item that was not.
@@ -174,7 +186,7 @@ The validator covers dietary patterns and common exclusion families such as vega
 - **Encrypted credentials.** Silpo OAuth state and tokens are encrypted at rest with AES-256-GCM and a server-only key.
 - **Least exposure.** Supabase service credentials, the model API key, and the encryption key never belong in browser code; the agent runs only on the server.
 
-## Technology stack
+### Technology stack
 
 | Layer | Technology |
 | --- | --- |
@@ -187,7 +199,8 @@ The validator covers dietary patterns and common exclusion families such as vega
 | Validation and testing | Zod, Node.js test runner, ESLint |
 | Deployment | One Vercel project (Node.js 24) |
 
-## Repository structure
+<details>
+<summary><b>Repository structure</b>: where each part lives</summary>
 
 ```text
 silpo_party/
@@ -213,7 +226,9 @@ silpo_party/
 └── DESIGN.md                   # Product and interface design direction
 ```
 
-## Local development
+</details>
+
+## Development
 
 ### Prerequisites
 
@@ -272,15 +287,37 @@ npm run dev
 
 Open `http://localhost:3000`. The agent runs inside the application; there is no second service to start.
 
-## Quality checks
+### Quality checks
 
 Run the complete pre-release verification from the repository root:
 
+**App tests**
+
 ```bash
 npm test
+```
+
+**Agent tests**
+
+```bash
 npm --workspace packages/agent run test
+```
+
+**Lint**
+
+```bash
 npm run lint
+```
+
+**Agent typecheck**
+
+```bash
 npm --workspace packages/agent run typecheck
+```
+
+**Build**
+
+```bash
 npm run build
 ```
 
@@ -292,7 +329,7 @@ Prompt and model changes also need the quality checks against the real model and
 EVAL_SILPO_USER_ID=<a user id with a Silpo connection> npm --workspace packages/agent run eval
 ```
 
-## Deployment
+### Deployment
 
 The application deploys as one Vercel project with the repository root as its root directory. Agent turns run in the chat route's `after()` callback, which declares `maxDuration = 300`.
 
@@ -312,28 +349,16 @@ Add the production callback to the Supabase Auth redirect allow-list:
 https://YOUR_DOMAIN/auth/callback
 ```
 
-### Secret rotation
+#### Secret rotation
 
 Never commit `.env.local` or real credentials. Rotate any secret that appears in a tracked file, terminal transcript, chat, or Git history.
 
 `SILPO_CREDENTIALS_KEY` must remain stable after users connect: changing it makes existing encrypted Silpo connections unreadable and requires every user to reconnect their account.
 
-## Product boundaries
+## Status
 
 - Silpo Party prepares and synchronizes a cart; payment and order placement remain in Silpo's checkout experience.
 - Catalog search depends on a valid Silpo fulfillment context, including the active branch and timeslot.
 - Availability, price, and product metadata can change, which is why finalization performs a complete live refresh.
 - Dietary validation is conservative and depends on the metadata supplied by Silpo. Users with serious allergies should always verify the packaging themselves.
 - The current collaboration limits are 10 members per party and two active parties per user.
-
-## Demo
-
-- **Live product:** [www.silpoparty.app](https://www.silpoparty.app)
-- **Hackathon presentation:** [watch on YouTube](https://youtu.be/jMavh8r14cQ)
-- **Silpo MCP reference:** [AI Factory documentation](https://ai-factory.silpo.ua/docs/mcp)
-
----
-
-<div align="center">
-Built to make group food planning safer, faster, and genuinely checkout-ready.
-</div>
